@@ -116,6 +116,7 @@ request:
         'shop_address' : 'xxxxxxxxx',
         'longitude' : '111111', //经度
         'latitude' : '11111' , //纬度
+        'shop_img' : xxxxxxx
 	}
 response:
 
