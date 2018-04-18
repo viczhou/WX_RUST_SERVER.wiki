@@ -391,6 +391,27 @@ response:
 	}
 **说明：**根据food_id删除即可
 
+## **18. 添加菜品**
+**请求路径:** https://viczhou.cn/
+
+**方法：POST**
+
+request:
+
+	{    
+        'menu_id':xxxxx ,
+        'food_img':xxxxx,
+        'food_name':xxxxx,
+        'food_price':xxxxxxx 
+	}
+response:
+
+	{
+	    'msg':0   (结果信息，0-success, 1-fail) ，
+        'food_id':xxxxx
+	}
+**说明：**
+
 ## **19. 添加桌面码**
 **请求路径:** https://viczhou.cn/
 
