@@ -261,7 +261,7 @@ response:
 	    'shop_name':'xxxxx',
 	    'shop_phone':'xxxxxx',
         'shop_address' : 'xxxxxxxxx',
-        'atitude':xxxxxx,
+        'latitude':xxxxxx,
         'longitude':xxxxx,
         'shop_img' : 'xxxx' //店铺头像，图片name
         'shop_status':xxxx
@@ -342,8 +342,8 @@ response:
 
 	{
 	    'msg':0   (结果信息，0-success, 1-fail) ，
-        'menu_name' : [{
-            'food_id':xxxxx ,
+        'data' : [{
+            'id':xxxxx ,
             'food_name':xxxxx ,
             'food_price':xxxxx,
             'food_img':xxx
@@ -354,7 +354,7 @@ response:
 	}
 **说明：** 
 
-## **17. 更新菜品**
+## **17. 更新菜品**    
 **请求路径:** https://viczhou.cn/应用地址/food/update
 
 **方法：POST**
@@ -363,6 +363,7 @@ request:
 
 	{    
         'food_id':xxxxx ,
+		'menu_id':xxxxxx,
         'food_name':xxxxx ,
         'food_price':xxxxx,
         'food_img':xxx 
@@ -391,8 +392,8 @@ response:
 	}
 **说明：**根据food_id删除即可
 
-## **18. 添加菜品**
-**请求路径:** https://viczhou.cn/
+## **18. 添加菜品** 
+**请求路径:** https://viczhou.cn/vc_rest/food/add
 
 **方法：POST**
 
@@ -448,6 +449,7 @@ response:
 	{
 	    'msg':0   (结果信息，0-success, 1-fail) ，
         'order_price':xxxx ,
+        'order_satus':xxx ,
         'order_time':xxx ,
         'order_detail':[{
              'food_count':xxxxx ,
@@ -494,3 +496,168 @@ response:
 	    'msg':0   (结果信息，0-success, 1-fail) ，
 	}
 **说明：** 涉及数据库shop_info   更新shop_status字段即可
+
+## **23. 查询营业状态**
+**请求路径:** https://viczhou.cn/
+**方法：POST**
+
+request:
+
+	{    
+        'shop_id':xxxxx,
+       
+	}
+response:
+
+	{
+	    'msg':0   (结果信息，0-success, 1-fail) ，
+        'status': 0  // 0-营业  1-打烊 
+	}
+**说明：** 涉及数据库shop_info   
+
+
+
+## VC用户版后台api
+
+## 用户版
+   
+## **1. 下单** 
+**请求路径:** https://viczhou.cn/
+
+**方法：POST**
+
+**request:**
+
+	{
+	    'shop_id':'xxxxxx',
+        'table':'xxxxx',
+        'detail':[{
+             'image':xxxx, //菜品图片
+             'count':xxx ,   //数量
+             'price':xxx ,   //价格
+             'name':xxxxx   //菜名
+        },{
+             ...
+        }]
+	}
+
+**response:**
+
+	{
+	    'msg':0   (结果信息，0-success, 1-fail )，
+        'order_status':'xxxxxx',
+        'order_id':'xxxxxxxx'
+	}
+
+**说明：**
+订单时间拿服务器时间，
+
+## **2. 保存用户信息**
+**请求路径:** https://viczhou.cn/
+
+**方法：POST**
+
+**request:**
+
+	{
+	    'open_id':'xxxxx'
+	}
+**response:**
+		
+	{
+	    'msg':0   (结果信息，0-success, 1-fail ),
+        'user_id':'xxxxx'
+	}
+**说明：**  失败时 user_id不用返回，或者返回-1   
+
+## **3. 查询用户信息**
+**请求路径:** https://viczhou.cn
+
+**方法：POST**
+
+**request:**
+
+	{
+	    'open_id':'xxxxx'
+	}
+**response:**
+		
+	{
+	    'msg':0   (结果信息，0-success, 1-fail )，
+        'user_id':'xxxxx'
+	}
+**说明：**
+
+## **4. 根据用户查询订单**
+**请求路径:** https://viczhou.cn
+
+**方法：POST**
+
+**request:**
+
+	{
+	    'user_id':'xxxxx',
+        'limit':50, //分页条数，50条默认
+        'page' :xx ，  //页码
+	}
+**response:**
+		
+	[{  
+        'show':-1,   //这个直接传-1 ，就好了
+        'shop_name':'xxxxxxxx',
+        'table':xx , //桌号
+        'price':xxxx,   //订单价格
+        'time':xxx， //下单时间
+        'order_id'：xxx, //订单号
+        'status':xx  //订单状态
+        'detail':[{
+             'image':xxxx, //菜品图片
+             'count':xxx ,   //数量
+             'price':xxx ,   //价格
+             'name':xxxxx   //菜名
+        },{
+             ...
+        }]
+	},
+    {
+        ...
+    }]
+**说明：**   **这个接口先空着  不写 **  
+
+## **5. 消息**
+**请求路径:** https://viczhou.cn
+
+**方法：POST**
+
+**request:**
+
+	{
+	    'msg':'xxxxx'，
+        'table':'xxxxx'
+	}
+**response:**
+		
+	{
+	    'msg':0   (结果信息，0-success, 1-fail )，
+	} 
+**说明：**  直接将msg和table原样推送出去就行了 ,不需要操作数据库
+
+
+## **6. ** 通过登录凭证查询用户openid
+**请求路径:** https://viczhou.cn/vc_rest/utils/openId
+
+**方法：POST**
+
+request:
+
+	{    
+        'js_code':xxxxx 
+	}
+response:
+
+	{
+	    'session_key':xxxxxxxx ,
+        'openid':xxxxxxx
+        
+	}
+**说明：**  
